@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>陳韋安 — 履歷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1B2A4A;
+    --navy-mid: #243659;
+    --gold: #C9A84C;
+    --gold-pale: #FDF6E3;
+    --gold-light: #F0DFA0;
+    --white: #FFFFFF;
+    --off-white: #F7F8FA;
+    --body: #2C2C2C;
+    --mid: #5A5A5A;
+    --light: #9A9A9A;
+    --tag-bg: #EEF2F8;
+    --rule: #DDE1E8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: #EAECF1;
+    color: var(--body);
+    min-height: 100vh;
+    padding: 40px 16px;
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    background: #fff;
+    box-shadow: 0 8px 40px rgba(27,42,74,0.18);
+    border-radius: 4px;
+    overflow: hidden;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(24px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--navy);
+    padding: 36px 40px 28px;
+    position: relative;
+    display: flex;
+    gap: 28px;
+    align-items: center;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+  }
+
+  .photo-wrap {
+    flex-shrink: 0;
+    width: 96px; height: 96px;
+    border: 2.5px solid var(--gold);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  }
+  .photo-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .header-info { flex: 1; }
+
+  .name-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .name-zh {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--white);
+    letter-spacing: 2px;
+  }
+  .name-en {
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    font-weight: 300;
+  }
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin-bottom: 10px;
+  }
+  .contact-item {
+    font-size: 12px;
+    color: #A8B8D0;
+  }
+  .contact-item span {
+    color: var(--white);
+    margin-left: 4px;
+  }
+
+  .tagline {
+    font-size: 11px;
+    color: #7A90B0;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── BODY ── */
+  .body { padding: 28px 40px 36px; }
+
+  .section { margin-bottom: 24px; animation: fadeUp 0.5s ease both; }
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.10s; }
+  .section:nth-child(3) { animation-delay: 0.15s; }
+  .section:nth-child(4) { animation-delay: 0.20s; }
+  .section:nth-child(5) { animation-delay: 0.25s; }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .section-title::before {
+    content: '';
+    display: block;
+    width: 3px; height: 16px;
+    background: var(--gold);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .section-title h2 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--navy);
+    text-transform: uppercase;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* intro box */
+  .intro-box {
+    background: var(--off-white);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--body);
+  }
+
+  /* skills grid */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .skill-card {
+    background: var(--tag-bg);
+    border-radius: 6px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .skill-label {
+    background: var(--navy);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .skill-val {
+    font-size: 12.5px;
+    color: var(--body);
+  }
+
+  /* project / job cards */
+  .card {
+    background: #FAFBFC;
+    border-left: 3px solid var(--navy);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    transition: box-shadow 0.2s;
+  }
+  .card:hover {
+    box-shadow: 0 4px 16px rgba(27,42,74,0.1);
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .card-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .card-company {
+    font-size: 12.5px;
+    color: var(--mid);
+  }
+  .card-date {
+    font-size: 11.5px;
+    color: var(--light);
+    white-space: nowrap;
+  }
+  .badge {
+    font-size: 11px;
+    padding: 2px 9px;
+    border-radius: 4px;
+    background: var(--gold-pale);
+    border: 1px solid var(--gold-light);
+    color: var(--navy);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .bullets {
+    list-style: none;
+    padding: 0;
+  }
+  .bullets li {
+    font-size: 12.5px;
+    color: var(--mid);
+    padding: 3px 0 3px 16px;
+    position: relative;
+    line-height: 1.7;
+  }
+  .bullets li::before {
+    content: '';
+    position: absolute;
+    left: 2px; top: 10px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  /* edu row */
+  .edu-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .edu-row:last-child { border-bottom: none; }
+  .edu-school { font-size: 13.5px; font-weight: 500; color: var(--navy); }
+  .edu-dept { font-size: 12px; color: var(--mid); margin-left: 10px; }
+  .edu-date { font-size: 11.5px; color: var(--light); }
+
+  /* footer */
+  .footer {
+    background: var(--navy);
+    padding: 14px 40px;
+    font-size: 11px;
+    color: #7A90B0;
+    text-align: center;
+    position: relative;
+  }
+  .footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  @media (max-width: 560px) {
+    .header { flex-direction: column; padding: 24px 20px 20px; }
+    .body { padding: 20px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .name-row { flex-wrap: wrap; }
+    .footer { padding: 12px 20px; }
+  }
+</style>
+</head>
+<body>
+<article class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="photo-wrap">
+      <img src="data:image/png;base64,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" alt="陳韋安照片">
+    </div>
+    <div class="header-info">
+      <div class="name-row">
+        <span class="name-zh">陳韋安</span>
+        <span class="name-en">Wei-An Chen</span>
+      </div>
+      <div class="contact-row">
+        <div class="contact-item">電話 <span>0981-139-116</span></div>
+        <div class="contact-item">信箱 <span>sammq26900@yahoo.com.tw</span></div>
+        <div class="contact-item">地點 <span>新北市樹林區</span></div>
+      </div>
+      <div class="tagline">AI 工具應用 &nbsp;·&nbsp; 社群經營 &nbsp;·&nbsp; 市場研究</div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- 自我介紹 -->
+    <section class="section">
+      <div class="section-title"><h2>自我介紹</h2></div>
+      <div class="intro-box">
+        對 AI 工具應用與市場趨勢有濃厚興趣，平時使用 ChatGPT 處理日常問題，並以 Claude Code 撰寫爬蟲腳本與自動化流程，實際應用於投資資料整理。在 Threads 上經營投資帳號「事與願違的股海冒險者」，從 0 起步，以每日一篇的更新頻率累積至 <strong>2,000+ 粉絲、每日瀏覽破萬</strong>，擅長將市場觀察轉化為易讀易懂的內容。具備客戶溝通、流程整理與社群經營的實務底氣，期待在儲備 AI PM 的角色中，將這些能力整合運用。
+      </div>
+    </section>
+
+    <!-- AI 工具與技能 -->
+    <section class="section">
+      <div class="section-title"><h2>AI 工具與技能</h2></div>
+      <div class="skills-grid">
+        <div class="skill-card"><span class="skill-label">AI 工具</span><span class="skill-val">ChatGPT、Claude Code</span></div>
+        <div class="skill-card"><span class="skill-label">應用方向</span><span class="skill-val">爬蟲開發、流程自動化、小工具開發</span></div>
+        <div class="skill-card"><span class="skill-label">社群平台</span><span class="skill-val">Threads、Instagram</span></div>
+        <div class="skill-card"><span class="skill-label">證照</span><span class="skill-val">GEPT 英檢初級、人身 / 產物 / 投資型保險業務員</span></div>
+      </div>
+    </section>
+
+    <!-- 個人作品 -->
+    <section class="section">
+      <div class="section-title"><h2>個人作品</h2></div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-row">
+            <span class="card-title">事與願違的股海冒險者</span>
+            <span class="badge">Threads @niaan888</span>
+          </div>
+          <span class="card-date">2024/5 — 至今</span>
+        </div>
+        <ul class="bullets">
+          <li>從 0 粉絲起步，每日發文，追蹤平台話題趨勢，累積至 <strong>2,000+ 粉絲、每日瀏覽 1 萬+</strong></li>
+          <li>目標提供投資新手友善的學習環境，將複雜市場資訊轉化為可讀易懂的內容</li>
+          <li>結合個人技術分析觀察與美股供應鏈資訊，產出台股相關市場洞察</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 工作經歷 -->
+    <section class="section">
+      <div class="section-title"><h2>工作經歷</h2></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-row">
+            <span class="card-title">服務人員</span>
+            <span class="card-company">蜀叔鍋物股份有限公司</span>
+          </div>
+          <span class="card-date">2024/12 — 2025/12</span>
+        </div>
+        <ul class="bullets">
+          <li>第一線客戶服務，熟悉客訴處理與顧客需求應對</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-row">
+            <span class="card-title">老闆／店長（創業）</span>
+            <span class="card-company">頑派企業社（披薩店）</span>
+          </div>
+          <span class="card-date">2022/1 — 2024/3</span>
+        </div>
+        <ul class="bullets">
+          <li>從 0 到 1 獨立創業，負責品牌定位、視覺設計、定價策略全程執行</li>
+          <li>社群行銷成效：1 年內 Facebook 粉絲 +50%，Instagram 帶動客流成長 20%</li>
+          <li>口碑行銷降低廣告成本 15%；管理 4 人團隊，負責排班與客訴處理</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-row">
+            <span class="card-title">保險業務員</span>
+            <span class="card-company">富邦人壽保險股份有限公司</span>
+          </div>
+          <span class="card-date">2020/1 — 2022/1</span>
+        </div>
+        <ul class="bullets">
+          <li>透過電話、社交媒體開發潛在客戶，建立需求評估與解決方案流程</li>
+          <li>具備市場調查、競品分析與財金專業知識</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-row">
+            <span class="card-title">助理工程師</span>
+            <span class="card-company">台耀化學（藥品製造業）</span>
+          </div>
+          <span class="card-date">2016/11 — 2017/11</span>
+        </div>
+        <ul class="bullets">
+          <li>生產設備管理、製程控制與品質管理，培養結構化問題解決能力</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 學歷 -->
+    <section class="section">
+      <div class="section-title"><h2>學歷</h2></div>
+      <div class="edu-row">
+        <div><span class="edu-school">私立明志科技大學</span><span class="edu-dept">化學工程學系</span></div>
+        <span class="edu-date">2011 — 2015</span>
+      </div>
+      <div class="edu-row">
+        <div><span class="edu-school">國立大甲高工</span><span class="edu-dept">電子科</span></div>
+        <span class="edu-date">2008 — 2011</span>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="footer">
+    陳韋安 &nbsp;·&nbsp; sammq26900@yahoo.com.tw &nbsp;·&nbsp; 0981-139-116
+  </footer>
+
+</article>
+</body>
+</html>
